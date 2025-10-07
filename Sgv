@@ -1,0 +1,281 @@
+/*
+SGC - Single-file React + Tailwind starter (App.jsx)
+- Dark gaming theme (SGC)
+- Multi-page using react-router-dom
+- Pages: Home, Recenzije, Vijesti, Video, Blog, O meni, Kontakt
+- Components: Navbar, Footer, ReviewCard, VideoCard, PostCard
+
+How to use:
+1. Create a new React app (Vite/CRA) with Tailwind configured.
+2. Drop this file as src/App.jsx and ensure react-router-dom is installed.
+3. Tailwind classes are used for styling. Tweak colors in your tailwind config if desired.
+
+This file is intentionally single-file for quick preview and iteration.
+*/
+
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+// --- Theme variables (tailwind utility classes are used directly) ---
+// Primary: #0f172a (slate-900 like) | Accent: #ef4444 (red-500) | Neon: #06b6d4 (cyan-500)
+
+// --- Small reusable components ---
+function Navbar() {
+  return (
+    <header className="bg-gradient-to-b from-slate-900 via-black to-slate-900 text-white sticky top-0 z-40 shadow-lg">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-red-600 to-cyan-400 flex items-center justify-center text-black font-bold">SGC</div>
+          <div>
+            <h1 className="text-xl font-extrabold tracking-tight">SGC</h1>
+            <p className="text-xs text-slate-400 -mt-1">Savršene recenzije za igrače</p>
+          </div>
+        </Link>
+
+        <nav className="hidden md:flex gap-4 items-center">
+          <NavLink to="/recenzije">Recenzije</NavLink>
+          <NavLink to="/vijesti">Vijesti</NavLink>
+          <NavLink to="/video">Video</NavLink>
+          <NavLink to="/blog">Blog</NavLink>
+          <NavLink to="/o-meni">O meni</NavLink>
+          <NavLink to="/kontakt" button>Kontakt</NavLink>
+        </nav>
+
+        <MobileMenu />
+      </div>
+    </header>
+  );
+}
+
+function NavLink({ to, children, button }) {
+  return (
+    <Link to={to} className={"px-3 py-2 rounded-md text-sm font-medium transition "+(button?"bg-red-600 text-white hover:scale-105":"text-slate-200 hover:text-white/90")}>
+      {children}
+    </Link>
+  );
+}
+
+function MobileMenu(){
+  return (
+    <div className="md:hidden">
+      <details className="text-right">
+        <summary className="cursor-pointer px-2 py-1 rounded-md bg-white/5">Meni</summary>
+        <div className="mt-2 bg-black/60 backdrop-blur-sm p-3 rounded-md">
+          <Link className="block py-2" to="/recenzije">Recenzije</Link>
+          <Link className="block py-2" to="/vijesti">Vijesti</Link>
+          <Link className="block py-2" to="/video">Video</Link>
+          <Link className="block py-2" to="/blog">Blog</Link>
+          <Link className="block py-2" to="/o-meni">O meni</Link>
+          <Link className="block py-2 text-red-400" to="/kontakt">Kontakt</Link>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+function Footer(){
+  return (
+    <footer className="mt-12 bg-slate-900 text-slate-300 py-8">
+      <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+        <div>
+          <h3 className="font-bold text-white">SGC</h3>
+          <p className="text-sm text-slate-400 mt-2">Gaming recenzije, vijesti i video sadržaj — svi žanrovi, iskreno i jasno.</p>
+        </div>
+        <div>
+          <h4 className="font-semibold">Brzi linkovi</h4>
+          <ul className="mt-2 text-sm text-slate-400">
+            <li>Recenzije</li>
+            <li>Vijesti</li>
+            <li>Video</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold">Kontakt</h4>
+          <p className="text-sm text-slate-400 mt-2">email@sgc.example</p>
+          <p className="text-xs text-slate-600 mt-2">© {new Date().getFullYear()} SGC</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// --- Cards ---
+function ReviewCard({ title, score, excerpt, cover }){
+  return (
+    <article className="bg-gradient-to-br from-black/60 to-slate-900 p-4 rounded-2xl shadow-md border border-white/5 flex gap-4">
+      <div className="w-32 h-20 rounded-lg bg-gradient-to-tr from-slate-800 to-black overflow-hidden flex-shrink-0">
+        {cover ? <img src={cover} alt="cover" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-slate-500">No art</div>}
+      </div>
+      <div className="flex-1">
+        <h3 className="font-bold">{title}</h3>
+        <p className="text-xs text-slate-400 mt-1">{excerpt}</p>
+        <div className="mt-3 flex items-center justify-between">
+          <div className="text-sm text-slate-300">Score: <span className="font-extrabold text-red-500">{score}</span></div>
+          <Link to="#" className="text-sm text-cyan-400 hover:underline">Pročitaj više</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function VideoCard({ title, views }){
+  return (
+    <div className="bg-black/60 p-3 rounded-xl border border-white/5">
+      <div className="w-full h-40 bg-slate-800 rounded-md mb-3 flex items-center justify-center text-slate-500">Video thumbnail</div>
+      <h4 className="font-semibold text-sm">{title}</h4>
+      <p className="text-xs text-slate-400">{views} views</p>
+    </div>
+  );
+}
+
+function PostCard({ title, excerpt }){
+  return (
+    <div className="bg-gradient-to-b from-slate-900 to-black p-4 rounded-xl border border-white/6">
+      <h4 className="font-semibold">{title}</h4>
+      <p className="text-sm text-slate-400 mt-2">{excerpt}</p>
+      <div className="mt-3"><Link to="#" className="text-cyan-400 text-sm">Pročitaj</Link></div>
+    </div>
+  );
+}
+
+// --- Pages ---
+function Home(){
+  return (
+    <main className="max-w-6xl mx-auto px-4 py-10">
+      <section className="grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 className="text-4xl font-extrabold">Dobrodošao u <span className="text-red-500">SGC</span></h2>
+          <p className="mt-3 text-slate-300">Iskrene, detaljne i zabavne recenzije — za sve koji igraju ozbiljno, ali ne shvaćaju sve smrtonošno.</p>
+          <div className="mt-6 flex gap-3">
+            <Link to="/recenzije" className="px-4 py-2 rounded-md bg-red-600 font-semibold">Posjeti recenzije</Link>
+            <Link to="/video" className="px-4 py-2 rounded-md bg-white/5">Gledaj video</Link>
+          </div>
+        </div>
+        <div className="bg-gradient-to-tr from-slate-800 to-black p-6 rounded-2xl">
+          <h3 className="text-xl font-bold">Najnovije recenzije</h3>
+          <div className="mt-4 grid gap-4">
+            <ReviewCard title="Igra X - Eksplozivna recenzija" score="9.0" excerpt="Brza i brutalna akcija..." />
+            <ReviewCard title="Igra Y - Priča koja traje" score="8.3" excerpt="Emotivna avantura s ponekim nedostatkom..." />
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h3 className="font-bold text-2xl">Video preporuke</h3>
+        <div className="mt-4 grid md:grid-cols-3 gap-4">
+          <VideoCard title="Top 10 igara 2025" views="120k" />
+          <VideoCard title="Kako maximizirati FPS" views="34k" />
+          <VideoCard title="Zašto indie igre briljiraju" views="8k" />
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function Recenzije(){
+  const sample = Array.from({length:6}).map((_,i)=>({
+    id:i+1,
+    title:`Recenzija #${i+1}`,
+    score:(7 + i*0.5).toFixed(1),
+    excerpt:`Kratak opis recenzije ${i+1}`
+  }));
+  return (
+    <main className="max-w-6xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">Recenzije</h2>
+      <p className="text-slate-400 mt-2">Svi naši tekstovi su temeljite analize gameplaya, performansi i priče.</p>
+      <div className="mt-6 grid md:grid-cols-2 gap-4">
+        {sample.map(r=> <ReviewCard key={r.id} title={r.title} score={r.score} excerpt={r.excerpt} />)}
+      </div>
+    </main>
+  );
+}
+
+function Vijesti(){
+  const news = [
+    {id:1, title:"Veliko otkriće u gaming svijetu", excerpt:"Nova konzola najavljena..."},
+    {id:2, title:"Patch 1.2 izlazi sutra", excerpt:"Popravke i balans promjene..."}
+  ];
+  return (
+    <main className="max-w-5xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">Vijesti</h2>
+      <div className="mt-6 grid gap-4">
+        {news.map(n=> <PostCard key={n.id} title={n.title} excerpt={n.excerpt} />)}
+      </div>
+    </main>
+  );
+}
+
+function Video(){
+  return (
+    <main className="max-w-6xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">Video</h2>
+      <p className="text-slate-400 mt-2">Snimke, let's play, i kratki vodiči.</p>
+      <div className="mt-6 grid md:grid-cols-3 gap-4">
+        <VideoCard title="Gameplay: Boss fight" views="56k" />
+        <VideoCard title="Benchmark test" views="12k" />
+        <VideoCard title="Speedrun highlights" views="9k" />
+      </div>
+    </main>
+  );
+}
+
+function Blog(){
+  const posts = [
+    {id:1, title:"Kako ocjenjujemo igre", excerpt:"Naša metodologija ocjenjivanja objašnjena."},
+    {id:2, title:"Najbolje indie igre", excerpt:"Popis indie naslova koje vrijedi igrati."}
+  ];
+  return (
+    <main className="max-w-5xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">Blog</h2>
+      <div className="mt-6 grid md:grid-cols-2 gap-4">
+        {posts.map(p=> <PostCard key={p.id} title={p.title} excerpt={p.excerpt} />)}
+      </div>
+    </main>
+  );
+}
+
+function About(){
+  return (
+    <main className="max-w-4xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">O meni</h2>
+      <p className="text-slate-300 mt-4">Ja sam autor SGC — igrač, kritičar i video stvaraoc. Moja misija je pomoći čitateljima da troše vrijeme na igre koje vrijede.</p>
+    </main>
+  );
+}
+
+function Contact(){
+  return (
+    <main className="max-w-3xl mx-auto px-4 py-10">
+      <h2 className="text-3xl font-extrabold">Kontakt</h2>
+      <p className="text-slate-400 mt-2">Pošalji mi poruku — otvoren sam za suradnje i PR kopije.</p>
+      <form className="mt-6 grid gap-3">
+        <input className="p-3 rounded-md bg-black/60 border border-white/6" placeholder="Ime" />
+        <input className="p-3 rounded-md bg-black/60 border border-white/6" placeholder="Email" />
+        <textarea className="p-3 rounded-md bg-black/60 border border-white/6" placeholder="Poruka" rows={6} />
+        <button className="px-4 py-2 rounded-md bg-red-600 text-white w-max">Pošalji</button>
+      </form>
+    </main>
+  );
+}
+
+// --- App component ---
+export default function App(){
+  return (
+    <Router>
+      <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-black via-slate-950 to-black text-white">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/recenzije" element={<Recenzije />} />
+          <Route path="/vijesti" element={<Vijesti />} />
+          <Route path="/video" element={<Video />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/o-meni" element={<About />} />
+          <Route path="/kontakt" element={<Contact />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
+  );
+}
